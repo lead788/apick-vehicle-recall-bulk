@@ -1,0 +1,51 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "차량번호",
+  "sampleCsv": "차량번호,메모\r\n12가 3456,행1\r\n",
+  "sampleValues": [
+    "12가 3456"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/vehicle_recall": {
+      "result": {
+        "car_no": "12가3456",
+        "recall_target": true,
+        "recall_count": 1,
+        "free_repair_count": 1,
+        "recalls": [
+          {
+            "title": "[예시자동차] 연료펌프 관련 리콜",
+            "defect": "연료펌프 내부 부품 불량으로 주행 중 시동이 꺼질 수 있음",
+            "fix": "연료펌프 점검 후 교환"
+          }
+        ]
+      },
+      "cost": 60
+    }
+  },
+  "expect": {
+    "리콜 대상": "Y",
+    "리콜 건수": 1
+  },
+  "expectedRows": [
+    {
+      "입력값": "12가 3456",
+      "리콜 대상": "Y",
+      "리콜 건수": 1,
+      "무상수리": 1,
+      "리콜 제목": "[예시자동차] 연료펌프 관련 리콜",
+      "결함": "연료펌프 내부 부품 불량으로 주행 중 시동이 꺼질 수 있음",
+      "시정": "연료펌프 점검 후 교환",
+      "처리상태": "완료",
+      "플래그": "리콜 대상"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/vehicle_recall"
+  ],
+  "expectedFirstParams": {
+    "car_no": "12가3456"
+  }
+}

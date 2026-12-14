@@ -1,0 +1,86 @@
+{
+  "id": "apick-vehicle-recall-bulk",
+  "bin": "vehicle-recall-bulk",
+  "title": "차량 리콜 대상 일괄 점검",
+  "description": "차량번호 목록의 리콜 대상 여부와 무상수리 건수, 첫 리콜 내용을 한 번에 점검합니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "차량번호",
+    "alias": [
+      "car_no"
+    ],
+    "normalize": "carno"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/vehicle_recall",
+      "params": {
+        "car_no": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "리콜 대상",
+      "path": [
+        "result.recall_target"
+      ],
+      "fmt": "yn"
+    },
+    {
+      "name": "리콜 건수",
+      "path": [
+        "result.recall_count"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "무상수리",
+      "path": [
+        "result.free_repair_count"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "리콜 제목",
+      "path": [
+        "result.recalls.0.title"
+      ]
+    },
+    {
+      "name": "결함",
+      "path": [
+        "result.recalls.0.defect"
+      ],
+      "fmt": "cut:60"
+    },
+    {
+      "name": "시정",
+      "path": [
+        "result.recalls.0.fix"
+      ],
+      "fmt": "cut:40"
+    }
+  ],
+  "flags": [
+    {
+      "label": "리콜 대상",
+      "when": [
+        {
+          "col": "리콜 대상",
+          "op": "eq",
+          "value": "Y"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "flagged",
+      "title": "리콜 대상 차량"
+    }
+  ]
+}

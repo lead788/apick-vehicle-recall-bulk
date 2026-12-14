@@ -1,0 +1,25 @@
+{
+  "name": "apick-vehicle-recall-bulk",
+  "version": "1.0.0",
+  "description": "차량 리콜 대상 일괄 점검 — 차량번호 목록의 리콜 대상 여부와 무상수리 건수, 첫 리콜 내용을 한 번에 점검합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "vehicle-recall-bulk": "bin/vehicle-recall-bulk.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/vehicle-recall-bulk.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "vehicle",
+    "recall"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}
